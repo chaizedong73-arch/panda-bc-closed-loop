@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.menagerie/
+.pytest_cache/
+results/raw/
+data/raw/
+

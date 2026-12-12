@@ -1,0 +1,62 @@
+{
+  "manifest_version": "v1-panda_pick_place_v2_balanced-5d177ce33b-c9746222ca",
+  "content_digest": "4387735485bdccedd3b4df2b09ebfa1f710d23aa89002ef42f79ae6213f71497",
+  "counts": {
+    "input": 160,
+    "qc_passed": 156,
+    "after_dedup": 156,
+    "kept": 156,
+    "rejected": 4
+  },
+  "collection_yield": {
+    "total_attempts": 130,
+    "successful_episodes": 80,
+    "failed_attempts": 50,
+    "collection_yield_rate": 0.615385
+  },
+  "dedup_stats": {
+    "input": 156,
+    "removed_total": 0,
+    "by_kind": {
+      "exact": 0,
+      "trajectory_near": 0
+    },
+    "candidate_pairs_traj": 0,
+    "kept": 156
+  },
+  "issue_counts": {
+    "CUBE_TELEPORT": 4
+  },
+  "aggregate_metrics": {
+    "total_steps": 38455,
+    "steps_min_mean_max": [
+      224,
+      246.5,
+      273
+    ],
+    "dt_sim_max_abs_err_s": 0.0,
+    "max_dq_step_rad_worst": 0.06259,
+    "max_dee_step_m_worst": 0.01107,
+    "final_dist_xy_m_mean_max": [
+      0.0144,
+      0.0249
+    ],
+    "qc_pass_rate": 0.975,
+    "dedup_remove_rate": 0.0,
+    "final_retention_rate": 0.975
+  },
+  "timing": {
+    "qc_wall_s": 1.7166,
+    "dedup_wall_s": 0.1041,
+    "total_wall_s": 2.2845
+  },
+  "manifest_path": "manifests/v1-panda_pick_place_v2_balanced-5d177ce33b-c9746222ca.json",
+  "rerun_verify": {
+    "workers_run1": 4,
+    "workers_run2": 1,
+    "version_match": true,
+    "digests_match": true,
+    "content_digest_match": true,
+    "identical": true
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "policy_name": "bc_spike_n50_run1",
+  "policy_kind": "bc",
+  "checkpoint": {
+    "path": "outputs/checkpoints/bc_spike_n50/policy.pt",
+    "sha256": "90cc82780de20432ba46a0ed95066c9b8ffc901ed5130615a7c13940743cf0e1",
+    "manifest": {
+      "version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+      "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+      "n_episodes_used": 50,
+      "n_train_episodes": 45,
+      "n_val_episodes": 5,
+      "n_train_steps": 10906,
+      "n_val_steps": 1218
+    },
+    "config": {
+      "obs_mode": "relative",
+      "action_mode": "delta",
+      "chunk_len": 8,
+      "hidden_dim": 256,
+      "epochs": 120,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "obs_noise_std": 0.005,
+      "gripper_loss_weight": 2.0,
+      "max_episodes": 50,
+      "val_fraction": 0.1,
+      "seed": 42,
+      "threads": 4
+    }
+  },
+  "git_commit": "1e89985",
+  "triple": {
+    "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+    "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+    "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+  },
+  "overall": {
+    "n": 50,
+    "success": 15,
+    "success_rate": 0.3,
+    "success_pct": 30.0
+  },
+  "by_family": {
+    "T1_id_standard": {
+      "n": 20,
+      "success": 12,
+      "success_rate": 0.6,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 1.0,
+        "lifted": 1.0,
+        "placed": 0.75
+      },
+      "mean_final_dist_xy_m": 0.0368,
+      "mean_steps": 256.2
+    },
+    "T2_ood_position": {
+      "n": 15,
+      "success": 3,
+      "success_rate": 0.2,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 1.0,
+        "lifted": 1.0,
+        "placed": 0.4
+      },
+      "mean_final_dist_xy_m": 0.2311,
+      "mean_steps": 289.0
+    },
+    "T3_dynamics_shift": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 1.0,
+        "lifted": 0.4667,
+        "placed": 0.1333
+      },
+      "mean_final_dist_xy_m": 0.1872,
+      "mean_steps": 300.0
+    }
+  },
+  "failure_buckets": {
+    "F5_release_or_timeout": 9,
+    "F4_placement_offset": 8,
+    "F3_transport_drop": 10,
+    "F2_grasp_miss_or_slip": 8
+  },
+  "root_causes": {
+    "observation_aliasing": 9,
+    "action_adaptation": 8,
+    "control_frequency_or_dynamics": 18
+  },
+  "eval_wall_s": 20.54
+}

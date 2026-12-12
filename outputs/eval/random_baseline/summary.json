@@ -1,0 +1,65 @@
+{
+  "policy_name": "random_baseline",
+  "policy_kind": "random",
+  "checkpoint": null,
+  "git_commit": "1e89985",
+  "triple": {
+    "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+    "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+    "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+  },
+  "overall": {
+    "n": 50,
+    "success": 0,
+    "success_rate": 0.0,
+    "success_pct": 0.0
+  },
+  "by_family": {
+    "T1_id_standard": {
+      "n": 20,
+      "success": 0,
+      "success_rate": 0.0,
+      "milestones_rate": {
+        "reached": 0.0,
+        "grasped": 0.0,
+        "lifted": 0.0,
+        "placed": 0.0
+      },
+      "mean_final_dist_xy_m": 0.2632,
+      "mean_steps": 300.0
+    },
+    "T2_ood_position": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "milestones_rate": {
+        "reached": 0.0,
+        "grasped": 0.0,
+        "lifted": 0.0,
+        "placed": 0.0
+      },
+      "mean_final_dist_xy_m": 0.3851,
+      "mean_steps": 300.0
+    },
+    "T3_dynamics_shift": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "milestones_rate": {
+        "reached": 0.0,
+        "grasped": 0.0,
+        "lifted": 0.0,
+        "placed": 0.0
+      },
+      "mean_final_dist_xy_m": 0.239,
+      "mean_steps": 300.0
+    }
+  },
+  "failure_buckets": {
+    "F1_approach_drift": 50
+  },
+  "root_causes": {
+    "model_compounding_error": 50
+  },
+  "eval_wall_s": 15.83
+}

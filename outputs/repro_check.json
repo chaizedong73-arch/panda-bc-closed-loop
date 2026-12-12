@@ -1,0 +1,39 @@
+{
+  "reproduction_command": "git clone https://github.com/chaizedong73-arch/panda-bc-closed-loop.git && cd panda-bc-closed-loop && bash scripts/reproduce_all.sh",
+  "local_fresh_clone_venv": {
+    "environment": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU), Python 3.14.4",
+    "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
+    "workers": 2,
+    "setup_s": 211,
+    "env_check_s": 4,
+    "pytest_s": 25,
+    "pytest_passed": "8/8",
+    "smoke_eval_s": 29,
+    "total_s": 269,
+    "smoke_eval_result": {
+      "pick_place_lowdim": {
+        "random_pct": 0.0,
+        "bc_pct": 75.0,
+        "dual_run_abs_diff_pct": 0.0,
+        "max_pos_diff_m": 0.0,
+        "exact_match": true
+      },
+      "push_cube_lowdim": {
+        "random_pct": 0.0,
+        "bc_pct": 50.0,
+        "dual_run_abs_diff_pct": 0.0,
+        "max_pos_diff_m": 0.0,
+        "exact_match": true
+      },
+      "passed": true
+    }
+  },
+  "github_actions_ci": {
+    "repo_url": "https://github.com/chaizedong73-arch/panda-bc-closed-loop",
+    "run_id": 48977879659,
+    "run_url": "https://github.com/chaizedong73-arch/panda-bc-closed-loop/actions/runs/48977879659",
+    "runner": "ubuntu-latest (Python 3.12, CPU-only PyTorch)",
+    "status": "success",
+    "wall_s": 54
+  }
+}

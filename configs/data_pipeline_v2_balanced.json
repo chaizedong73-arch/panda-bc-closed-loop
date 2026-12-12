@@ -1,0 +1,28 @@
+{
+  "dataset_name": "panda_pick_place_v2_balanced",
+  "qc": {
+    "min_steps": 40,
+    "max_steps": 450,
+    "sim_dt_tol_s": 0.0001,
+    "sim_drop_factor": 1.5,
+    "max_wall_step_s": 2.0,
+    "quat_norm_tol": 0.001,
+    "grasp_frame_tol_m": 0.0015,
+    "joint_limit_slack_rad": 0.02,
+    "max_dq_step_rad": 0.25,
+    "max_dact_step_rad": 0.30,
+    "max_dee_step_m": 0.04,
+    "max_dcube_step_m": 0.05,
+    "min_lift_z_m": 0.08,
+    "min_release_opening_m": 0.03
+  },
+  "dedup": {
+    "exact": true,
+    "traj_jaccard": 0.90,
+    "shingle_len": 5,
+    "quant_bins": 32,
+    "num_perm": 96,
+    "bands": 8,
+    "seed": 20261212
+  }
+}

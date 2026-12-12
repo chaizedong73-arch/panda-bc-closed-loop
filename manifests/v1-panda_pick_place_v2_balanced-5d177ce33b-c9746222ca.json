@@ -1,0 +1,1011 @@
+{
+  "schema": "rde.manifest/1",
+  "version": "v1-panda_pick_place_v2_balanced-5d177ce33b-c9746222ca",
+  "dataset": {
+    "name": "panda_pick_place_v2_balanced",
+    "episodes_root": "episodes_v2_balanced"
+  },
+  "config": {
+    "path": "configs/data_pipeline_v2_balanced.json",
+    "sha256": "5d177ce33b2405801daf3919a7413eb0b3f17b0412e19736b14e6ffefd32df09",
+    "effective": {
+      "dataset_name": "panda_pick_place_v2_balanced",
+      "qc": {
+        "min_steps": 40,
+        "max_steps": 450,
+        "sim_dt_tol_s": 0.0001,
+        "sim_drop_factor": 1.5,
+        "max_wall_step_s": 2.0,
+        "quat_norm_tol": 0.001,
+        "grasp_frame_tol_m": 0.0015,
+        "joint_limit_slack_rad": 0.02,
+        "max_dq_step_rad": 0.25,
+        "max_dact_step_rad": 0.3,
+        "max_dee_step_m": 0.04,
+        "max_dcube_step_m": 0.05,
+        "min_lift_z_m": 0.08,
+        "min_release_opening_m": 0.03
+      },
+      "dedup": {
+        "exact": true,
+        "traj_jaccard": 0.9,
+        "shingle_len": 5,
+        "quant_bins": 32,
+        "num_perm": 96,
+        "bands": 8,
+        "seed": 20261212
+      }
+    }
+  },
+  "counts": {
+    "input": 160,
+    "qc_passed": 156,
+    "after_dedup": 156,
+    "kept": 156,
+    "rejected": 4
+  },
+  "digests": {
+    "kept_ids": "c9746222ca7d78350395a0d361603c78d3a993fdf166dfe2a37e5542e0c45d52",
+    "rejected_ids": "861cb71a60a002e3658ea5d5e6b8925493bafb6fe8656ce8a9aad972bd8eb9e8",
+    "kept_content": "8ff426b71acf898897c5b3a98de30ddfe6ad79d5627a649ff5a2892cd6a34f3e"
+  },
+  "kept_episodes": [
+    {
+      "episode_id": "ep_0001",
+      "seed": 1000,
+      "n_steps": 243,
+      "steps_sha256": "e7efa1bac20d468e339445ac0e6924a0af198662666dadee242d07b263625208"
+    },
+    {
+      "episode_id": "ep_0002",
+      "seed": 1002,
+      "n_steps": 246,
+      "steps_sha256": "10d31f588acb709170a8fdfc49cdceee6bb4a70a05448895b712501a9c906f79"
+    },
+    {
+      "episode_id": "ep_0003",
+      "seed": 1003,
+      "n_steps": 230,
+      "steps_sha256": "2d81d8fb625bd36e52fef6c2fe732a13f63779fe9e6fe9d8eae6897d5f898858"
+    },
+    {
+      "episode_id": "ep_0004",
+      "seed": 1006,
+      "n_steps": 244,
+      "steps_sha256": "392f778299942d07422ae376f0b7ee8a16e492dc96759f54da34ef4e5cbfc457"
+    },
+    {
+      "episode_id": "ep_0005",
+      "seed": 1007,
+      "n_steps": 243,
+      "steps_sha256": "d064165165c937ec77e6478f0a7ad04373a52ae11816dd9773629eb5c6b666a1"
+    },
+    {
+      "episode_id": "ep_0006",
+      "seed": 1008,
+      "n_steps": 245,
+      "steps_sha256": "4696f68be61c112391c60b5c5b330812f14f8efc031a06cf983b8e2cb50685cf"
+    },
+    {
+      "episode_id": "ep_0007",
+      "seed": 1010,
+      "n_steps": 237,
+      "steps_sha256": "401309bdf55259acb6bd4e11887bbe7cd12586eea2809f976468b56d9e910d60"
+    },
+    {
+      "episode_id": "ep_0008",
+      "seed": 1011,
+      "n_steps": 227,
+      "steps_sha256": "c8c0b69e911f940ac69459c18d5b8fc1434cde627063b7ec102af088dfcc39fd"
+    },
+    {
+      "episode_id": "ep_0009",
+      "seed": 1012,
+      "n_steps": 246,
+      "steps_sha256": "687c33a02d9d246e9d3c60145155222cffb3d6a27e806b255c6c274eb318133e"
+    },
+    {
+      "episode_id": "ep_0010",
+      "seed": 1013,
+      "n_steps": 238,
+      "steps_sha256": "13de8d07a61b8a602daa4d59f2a38bbb9f461542d304685647f9c70a13ddd68d"
+    },
+    {
+      "episode_id": "ep_0011",
+      "seed": 1014,
+      "n_steps": 243,
+      "steps_sha256": "4776248db7242cf6e1cc9d42a7db8a812b777a30f86f08a2018dac450749bee7"
+    },
+    {
+      "episode_id": "ep_0012",
+      "seed": 1017,
+      "n_steps": 259,
+      "steps_sha256": "4957dc5443159e2991de2fbdc527064b8a27d0280f59b9f2f317da56909470e4"
+    },
+    {
+      "episode_id": "ep_0013",
+      "seed": 1018,
+      "n_steps": 242,
+      "steps_sha256": "be63f26af724bbdec4b8818e06a50fc1d2deea2c6acac33db5e750adfcb88a9e"
+    },
+    {
+      "episode_id": "ep_0014",
+      "seed": 1019,
+      "n_steps": 228,
+      "steps_sha256": "a4ff4d60f896f88a1ad6e4ba5c540fa391e0eaea522efa22220914304ecf9a71"
+    },
+    {
+      "episode_id": "ep_0015",
+      "seed": 1020,
+      "n_steps": 235,
+      "steps_sha256": "943d7c710b19d6742b9af62c664cf16f837e2205a8924104f6964ed0c419e4ae"
+    },
+    {
+      "episode_id": "ep_0016",
+      "seed": 1021,
+      "n_steps": 250,
+      "steps_sha256": "8cf7e79e10a1306781cfca055f4a47df8b33ebfc0ec33de707e6cb03a4b72334"
+    },
+    {
+      "episode_id": "ep_0017",
+      "seed": 1022,
+      "n_steps": 238,
+      "steps_sha256": "fc174567465d808759743c239c6256d1e4060cf9068c8e357565fb28de32d601"
+    },
+    {
+      "episode_id": "ep_0018",
+      "seed": 1024,
+      "n_steps": 243,
+      "steps_sha256": "f0d50eeab7e45582c954bfed743e57156db42fc49c08c2e6fff82f953a70907d"
+    },
+    {
+      "episode_id": "ep_0019",
+      "seed": 1027,
+      "n_steps": 249,
+      "steps_sha256": "011c0b6b8e77cc0ad0490c2207bb5849387531f9bbb44167f35f5dec5df69c6e"
+    },
+    {
+      "episode_id": "ep_0020",
+      "seed": 1030,
+      "n_steps": 244,
+      "steps_sha256": "c8dc0b0a2bfa859fa6e2632a277366bdf366c3b766f2d001e19fed483d46954d"
+    },
+    {
+      "episode_id": "ep_0021",
+      "seed": 1032,
+      "n_steps": 241,
+      "steps_sha256": "a6c7db96ca22a80125fd1d042730c8e09071d07f651831c6be1028218abb154b"
+    },
+    {
+      "episode_id": "ep_0022",
+      "seed": 1033,
+      "n_steps": 238,
+      "steps_sha256": "18fb0a595776792a7c779730c1a1ca2e2292c6e6cd98c795886b076535656b9f"
+    },
+    {
+      "episode_id": "ep_0023",
+      "seed": 1035,
+      "n_steps": 239,
+      "steps_sha256": "dfef5b9ee00530b05eab325fe36ae6bea9f8eb891f7fdb8ab0dcdd57ffb6ae12"
+    },
+    {
+      "episode_id": "ep_0024",
+      "seed": 1037,
+      "n_steps": 244,
+      "steps_sha256": "f622875205283a12315f511db90240e5514c74215723dc625050e05213fb1fe6"
+    },
+    {
+      "episode_id": "ep_0025",
+      "seed": 1038,
+      "n_steps": 239,
+      "steps_sha256": "3d0936e422d3139734e7eaddf5d880a4c89682c592cef2ad4c081593b8b87702"
+    },
+    {
+      "episode_id": "ep_0026",
+      "seed": 1039,
+      "n_steps": 240,
+      "steps_sha256": "a017ea1e4cfca79007a6ffe0de40cd2d666e9aa68ef6ceff3fe23ced35bf75fe"
+    },
+    {
+      "episode_id": "ep_0027",
+      "seed": 1040,
+      "n_steps": 254,
+      "steps_sha256": "0522c0f29fd7ffd1716ed8a5e66c85c15e353952fc9f27a165e52cd2a3084c5d"
+    },
+    {
+      "episode_id": "ep_0028",
+      "seed": 1041,
+      "n_steps": 248,
+      "steps_sha256": "afcdf6cdc8e623544e324d66d92e7163ef22b28c2b218b995d8a4ab5dffc0dfd"
+    },
+    {
+      "episode_id": "ep_0029",
+      "seed": 1042,
+      "n_steps": 238,
+      "steps_sha256": "18d545c8ad4324f4e0f45b411b1fe6996ddfcb2440dfd5236ee091c106d046ec"
+    },
+    {
+      "episode_id": "ep_0030",
+      "seed": 1043,
+      "n_steps": 233,
+      "steps_sha256": "9085b6a8d426e1edaa32049e3c7e79712b4870086a00a1c6258bef2389cd0bc9"
+    },
+    {
+      "episode_id": "ep_0031",
+      "seed": 1044,
+      "n_steps": 240,
+      "steps_sha256": "14743c00b7d8546bcde9b8d99bf9cf1c2bf9d1b9c9db90d074345271be669f59"
+    },
+    {
+      "episode_id": "ep_0032",
+      "seed": 1045,
+      "n_steps": 242,
+      "steps_sha256": "7958504c14b44043f092e6d86c8b7908280cde6d47c830a4a18231659406af13"
+    },
+    {
+      "episode_id": "ep_0033",
+      "seed": 1047,
+      "n_steps": 240,
+      "steps_sha256": "2c78e335312f1535f1d92344ce10eb25672304dfd5dbd7b142bd61e8161c17c3"
+    },
+    {
+      "episode_id": "ep_0034",
+      "seed": 1048,
+      "n_steps": 247,
+      "steps_sha256": "e94ee1f2661b55d1c17e0132f87bf611d4526c1bc8f3efb03941f9ba7e802a1a"
+    },
+    {
+      "episode_id": "ep_0035",
+      "seed": 1049,
+      "n_steps": 246,
+      "steps_sha256": "aad8f65c31dbc049f983e5dda99edf42da0170589ee51537191b1e6b560f4355"
+    },
+    {
+      "episode_id": "ep_0036",
+      "seed": 1052,
+      "n_steps": 236,
+      "steps_sha256": "e29ff6f6d46838643641f3a7bdf68b2e551cb277453ba5300625d3069e3d2318"
+    },
+    {
+      "episode_id": "ep_0037",
+      "seed": 1054,
+      "n_steps": 245,
+      "steps_sha256": "d704017bb5342bef3680a774e0bba0feaebe3cba216f299d3f023a5271b60377"
+    },
+    {
+      "episode_id": "ep_0038",
+      "seed": 1056,
+      "n_steps": 244,
+      "steps_sha256": "23a170475833a55bcb3fdc900db46a4bf04deb6fd2324e367f5f841637d65067"
+    },
+    {
+      "episode_id": "ep_0039",
+      "seed": 1060,
+      "n_steps": 241,
+      "steps_sha256": "7f6a2be4ddb5c9942f5d18a782a2e769372adf3e46f8601bba1645e0d48be189"
+    },
+    {
+      "episode_id": "ep_0040",
+      "seed": 1062,
+      "n_steps": 243,
+      "steps_sha256": "07aa2ebe2cfcef31f42051d55432a81817aad9db9a8426e2a492eacf79ed3268"
+    },
+    {
+      "episode_id": "ep_0041",
+      "seed": 1063,
+      "n_steps": 248,
+      "steps_sha256": "5ac364c015c87b20946db7d06ce3c7e8a27ba58879e9b2d4610a312c34cddcef"
+    },
+    {
+      "episode_id": "ep_0042",
+      "seed": 1065,
+      "n_steps": 252,
+      "steps_sha256": "585a42b969b14e8b51579d7a71324cd6e6c2866d2af71ffbf31ff1f7ec5783d9"
+    },
+    {
+      "episode_id": "ep_0043",
+      "seed": 1067,
+      "n_steps": 241,
+      "steps_sha256": "8ab03d2d3e42fc510dfb6d1545de0fbf2194cf4b8d8c523a8d84f6d4e8494c46"
+    },
+    {
+      "episode_id": "ep_0044",
+      "seed": 1069,
+      "n_steps": 235,
+      "steps_sha256": "098ce19426431b8f8b1c76942a0a90de90f368aa89a1ad3e74071c6fdab391b5"
+    },
+    {
+      "episode_id": "ep_0045",
+      "seed": 1071,
+      "n_steps": 249,
+      "steps_sha256": "ec7e288ff67e70225027ab14aae5ce64a2fdf6434e8da0a20788aaba2679c6f0"
+    },
+    {
+      "episode_id": "ep_0046",
+      "seed": 1075,
+      "n_steps": 234,
+      "steps_sha256": "e563e427867499e83987e1af68f1b3a32c5fd6e2238db216d964626646bc6a5d"
+    },
+    {
+      "episode_id": "ep_0047",
+      "seed": 1076,
+      "n_steps": 244,
+      "steps_sha256": "9dfa4c6cec0007cc8eb68a7097fac2c0bc0a5a0c871454c029fd63162f71cfe0"
+    },
+    {
+      "episode_id": "ep_0048",
+      "seed": 1077,
+      "n_steps": 259,
+      "steps_sha256": "8a20cdedad74afbdf3b41e8b2b6bdd7279875736fe4fa40dab0ac9f2e9ce9b28"
+    },
+    {
+      "episode_id": "ep_0049",
+      "seed": 1079,
+      "n_steps": 245,
+      "steps_sha256": "0620df5402296aa0acfeb08ce59cd88f6d9b7bd0517ced1357e5725eba6137fb"
+    },
+    {
+      "episode_id": "ep_0050",
+      "seed": 1080,
+      "n_steps": 249,
+      "steps_sha256": "7fdef347dd35a1260554c700f3d571293f606034fb184bf1987c38cfc6d12312"
+    },
+    {
+      "episode_id": "ep_0051",
+      "seed": 1082,
+      "n_steps": 249,
+      "steps_sha256": "98ef376d13f3d5f7cf59aea97d4d763b9c573d93df54978eb1a4de31126b2d1f"
+    },
+    {
+      "episode_id": "ep_0052",
+      "seed": 1083,
+      "n_steps": 242,
+      "steps_sha256": "2cd1d42c3355377055f68c1497d2b92be9bead85a5eca2827d8a5126ca1b724c"
+    },
+    {
+      "episode_id": "ep_0053",
+      "seed": 1085,
+      "n_steps": 246,
+      "steps_sha256": "e0e30d373177b2bb6413af5870b8cdbbac131fcc25010a3ac08c5c28a8c66857"
+    },
+    {
+      "episode_id": "ep_0055",
+      "seed": 1088,
+      "n_steps": 245,
+      "steps_sha256": "afc199ccbae3722744a4d02ff7b13cda1a6a9da660874f341a610e57d6524d5d"
+    },
+    {
+      "episode_id": "ep_0056",
+      "seed": 1089,
+      "n_steps": 244,
+      "steps_sha256": "997c8d50b08335eb41d0fb4b62a3d1c07b265d768cce0a3cfc1f77e76063b25f"
+    },
+    {
+      "episode_id": "ep_0057",
+      "seed": 1090,
+      "n_steps": 244,
+      "steps_sha256": "c520ddd9cd06fa4708a09fc3f2ea9cca61400a62eb180d1e399e68a100986e86"
+    },
+    {
+      "episode_id": "ep_0058",
+      "seed": 1093,
+      "n_steps": 247,
+      "steps_sha256": "cb5c476c1c587ae426a71eb2329205a506ec166eebfca305ac1b3fdefc879e94"
+    },
+    {
+      "episode_id": "ep_0059",
+      "seed": 1096,
+      "n_steps": 252,
+      "steps_sha256": "2a8a002c31471ed79083c2013e7b856dc4d58b5fb31a453c979f9a27663e9859"
+    },
+    {
+      "episode_id": "ep_0060",
+      "seed": 1097,
+      "n_steps": 248,
+      "steps_sha256": "0816ee3fdf3916161c8bcce285c8f36c5ac24aae55aaad14c930fd9e4c8ccaab"
+    },
+    {
+      "episode_id": "ep_0061",
+      "seed": 1098,
+      "n_steps": 245,
+      "steps_sha256": "360f573e03354de8f02b06db2e5d011865737b509449b7f7e00c574b858ebfb9"
+    },
+    {
+      "episode_id": "ep_0062",
+      "seed": 1099,
+      "n_steps": 237,
+      "steps_sha256": "81b7b9a1528305fdc25810138a335218c9bc821d4c50f750e89097de95677d81"
+    },
+    {
+      "episode_id": "ep_0063",
+      "seed": 1101,
+      "n_steps": 242,
+      "steps_sha256": "cc639b776233d637341ec075322fa1241c702b263fb33d0a93f1c85cfdbdb395"
+    },
+    {
+      "episode_id": "ep_0064",
+      "seed": 1102,
+      "n_steps": 245,
+      "steps_sha256": "ffa1679f97acb220f67184f3cc1ef2ecfbf6d4fac5e383819877ed763c67da4e"
+    },
+    {
+      "episode_id": "ep_0065",
+      "seed": 1103,
+      "n_steps": 239,
+      "steps_sha256": "484519297a198b16a56c1ede6ed6680178b9d34d4f8e10400b7a479770299592"
+    },
+    {
+      "episode_id": "ep_0066",
+      "seed": 1104,
+      "n_steps": 235,
+      "steps_sha256": "6146d4cfa2628aa610483c6dbf63f3c8c4f0d5848044a8b011cb59c1b2c453e7"
+    },
+    {
+      "episode_id": "ep_0067",
+      "seed": 1105,
+      "n_steps": 237,
+      "steps_sha256": "c01b29c958ce7317937f5ab83466857f909ebe42ec452fec8137065790bea850"
+    },
+    {
+      "episode_id": "ep_0068",
+      "seed": 1106,
+      "n_steps": 256,
+      "steps_sha256": "c750bf2c51891edf8f09e2e22999d79e343fed2c1e7489295436c401554f210f"
+    },
+    {
+      "episode_id": "ep_0069",
+      "seed": 1108,
+      "n_steps": 243,
+      "steps_sha256": "01572ec4f4898552690497f2fab882ecb130ece17bb8124d7050c4ce36500908"
+    },
+    {
+      "episode_id": "ep_0070",
+      "seed": 1109,
+      "n_steps": 239,
+      "steps_sha256": "a5ce4bbba1b4a2e2074cecc86c76234ed55e1187fbb95a898e9ffee870db0756"
+    },
+    {
+      "episode_id": "ep_0071",
+      "seed": 1110,
+      "n_steps": 259,
+      "steps_sha256": "dc443fb7d5340618f9f7b6e0996335c9fd1fe89421143f6e45df6d0c987cdfb4"
+    },
+    {
+      "episode_id": "ep_0072",
+      "seed": 1111,
+      "n_steps": 248,
+      "steps_sha256": "49bcb3e7e0c4b4c315ae5973d94dc9455466ccf773da665dc658b05b341ddf02"
+    },
+    {
+      "episode_id": "ep_0073",
+      "seed": 1112,
+      "n_steps": 248,
+      "steps_sha256": "0f7bcfda9d63d87625055f60ed9b4e78e69760e7235c3f371ad1e0db793b3b37"
+    },
+    {
+      "episode_id": "ep_0074",
+      "seed": 1114,
+      "n_steps": 250,
+      "steps_sha256": "34ba97e483572ccce486074287102da8f2d54c5b03cd9f3aa80976f082eb0f7f"
+    },
+    {
+      "episode_id": "ep_0075",
+      "seed": 1115,
+      "n_steps": 241,
+      "steps_sha256": "934f0826262e7fa450e1f0a4a47f377fbcbe0a3c845a837f7c43aedc4ed1e7b6"
+    },
+    {
+      "episode_id": "ep_0076",
+      "seed": 1116,
+      "n_steps": 240,
+      "steps_sha256": "9cf289591cfaa266cc85c541d8163c3b95dd0835abf13f4370a1c9ecdeca0e66"
+    },
+    {
+      "episode_id": "ep_0077",
+      "seed": 1120,
+      "n_steps": 244,
+      "steps_sha256": "e5cfd8caad33fbc0e329b7f88fc36fcc3b8b2169c4decd5f6acb507561725b1c"
+    },
+    {
+      "episode_id": "ep_0078",
+      "seed": 1124,
+      "n_steps": 233,
+      "steps_sha256": "2a6613b38329409145efa57f86e1c874315653df39120e933f46deed08bc34bb"
+    },
+    {
+      "episode_id": "ep_0079",
+      "seed": 1125,
+      "n_steps": 243,
+      "steps_sha256": "4928585f6dbdf4a920df27ea32341763de6a53ba7759387b7353b112a72aca64"
+    },
+    {
+      "episode_id": "ep_0080",
+      "seed": 1129,
+      "n_steps": 246,
+      "steps_sha256": "df57804ad19f930a4b2975c472b8800563899d3ef24c3a024be971db185c99a0"
+    },
+    {
+      "episode_id": "ep_0081",
+      "seed": 4000,
+      "n_steps": 268,
+      "steps_sha256": "3402d1e98224897104d765312a22ca6c284c288c1af637858bae3157573bd5e0"
+    },
+    {
+      "episode_id": "ep_0082",
+      "seed": 4004,
+      "n_steps": 240,
+      "steps_sha256": "29b1f4939927e07953e73bc6a0d34cc63d070e9fcaead73dc1b0d381f16abde5"
+    },
+    {
+      "episode_id": "ep_0083",
+      "seed": 4005,
+      "n_steps": 244,
+      "steps_sha256": "fa777ecd2e90f8ddf3abc7c51d5086e43fd7ab5a20fae62d4349e57f669ef095"
+    },
+    {
+      "episode_id": "ep_0084",
+      "seed": 4010,
+      "n_steps": 241,
+      "steps_sha256": "887dba6e2e62d87d543bd1bfe3314186586c40eff20445fcffce519e9665cc07"
+    },
+    {
+      "episode_id": "ep_0085",
+      "seed": 4011,
+      "n_steps": 240,
+      "steps_sha256": "b57d62139d93c048d642c2e1e975e402cfcd4f54f9f660e2fbc5cde751e4381a"
+    },
+    {
+      "episode_id": "ep_0086",
+      "seed": 4015,
+      "n_steps": 247,
+      "steps_sha256": "be005a47b44b6da922f30111f4c683ca5288e874f7ddefbdf1720e90c1da5629"
+    },
+    {
+      "episode_id": "ep_0087",
+      "seed": 4019,
+      "n_steps": 266,
+      "steps_sha256": "5c9ce7ed717f35468e96d85537635079d8c4062b8bf403c9dbdfce0ddd8859cf"
+    },
+    {
+      "episode_id": "ep_0088",
+      "seed": 4020,
+      "n_steps": 226,
+      "steps_sha256": "9efe1fd57f45bcbb86815bd1bdb6c684f03829d1a73cd4008f2a7835b327f63a"
+    },
+    {
+      "episode_id": "ep_0089",
+      "seed": 4021,
+      "n_steps": 248,
+      "steps_sha256": "0fd1ea32f139e2693c1468a8eed67c501f93d2f77c2dff4836cc66c74316a915"
+    },
+    {
+      "episode_id": "ep_0090",
+      "seed": 4024,
+      "n_steps": 236,
+      "steps_sha256": "e16d886bc70a8d5cbb9cc4de629c661c5e7c7f9727a8f6d7d1d6a874dcc1d6ea"
+    },
+    {
+      "episode_id": "ep_0091",
+      "seed": 4025,
+      "n_steps": 255,
+      "steps_sha256": "587b5e2b0e305a10fa8f2fd8d937314b7e885584e22b1f8a9749fd07253a695f"
+    },
+    {
+      "episode_id": "ep_0092",
+      "seed": 4026,
+      "n_steps": 241,
+      "steps_sha256": "85333c1920f94f71bdf85ca189a8d9c596866b91abb55f424b6960e71d8d6ffc"
+    },
+    {
+      "episode_id": "ep_0093",
+      "seed": 4028,
+      "n_steps": 243,
+      "steps_sha256": "39ad4fe5987668c7de912a418503eee8e214ef3e5ed841179fa553453ec2787d"
+    },
+    {
+      "episode_id": "ep_0094",
+      "seed": 4029,
+      "n_steps": 248,
+      "steps_sha256": "1ea68baae0ba3474c3bc97b72a69828b98a2b544ba0e26cd53784f58a9fbeee3"
+    },
+    {
+      "episode_id": "ep_0095",
+      "seed": 4030,
+      "n_steps": 248,
+      "steps_sha256": "f501fc26e0c379142ead32da0bc81d29545f74de7ef6007b20161a53d206149f"
+    },
+    {
+      "episode_id": "ep_0096",
+      "seed": 4032,
+      "n_steps": 242,
+      "steps_sha256": "b774198399822d0a6c62aa7e727e82b1c869b64817f4f057acdc7d638c3bddf8"
+    },
+    {
+      "episode_id": "ep_0097",
+      "seed": 4033,
+      "n_steps": 241,
+      "steps_sha256": "985bb275db3e6750b1bc6063d0138013550c7e60b12c64651d4fcc970bdf04e1"
+    },
+    {
+      "episode_id": "ep_0098",
+      "seed": 4034,
+      "n_steps": 273,
+      "steps_sha256": "5ea95c095c7d0e078b692c21029efde832dcd1ba39327b429a88fe60d4a23ffa"
+    },
+    {
+      "episode_id": "ep_0099",
+      "seed": 4037,
+      "n_steps": 253,
+      "steps_sha256": "220e66b76d523c42cb22134eac73e8add9544d4b913949b64fb0e425fdb0ca45"
+    },
+    {
+      "episode_id": "ep_0100",
+      "seed": 4042,
+      "n_steps": 237,
+      "steps_sha256": "208c0fea7d2d1d07a913f2d267a53713236a69a94caa2def3cc2966da9b4b14f"
+    },
+    {
+      "episode_id": "ep_0101",
+      "seed": 4043,
+      "n_steps": 247,
+      "steps_sha256": "ec880973804ea1add9fc498291473be1790063e618834f7cf191c504b3a7f551"
+    },
+    {
+      "episode_id": "ep_0102",
+      "seed": 4045,
+      "n_steps": 251,
+      "steps_sha256": "6492fa074eda8fa87c5075b15264bf95630062a4c990a5ad714a418bc8b05cc4"
+    },
+    {
+      "episode_id": "ep_0103",
+      "seed": 4046,
+      "n_steps": 239,
+      "steps_sha256": "00963deac18565aa0379747e5ae4760323ed60eb183fa1efb6f98acfa2b7a89a"
+    },
+    {
+      "episode_id": "ep_0104",
+      "seed": 4049,
+      "n_steps": 242,
+      "steps_sha256": "fb1c623d8118c1cad17655800c3b0e5c5e74966c698b7f76d04b50f64cf9193f"
+    },
+    {
+      "episode_id": "ep_0105",
+      "seed": 4050,
+      "n_steps": 271,
+      "steps_sha256": "1ae2363a10a5f8b031c2e972b858ea039b9598a10cf314f0ed8aedfab6308239"
+    },
+    {
+      "episode_id": "ep_0106",
+      "seed": 4052,
+      "n_steps": 250,
+      "steps_sha256": "cea148c18d457a7115f33bdc061ac9cc61865af9f2c1c5c8444e4bdf79cd3e29"
+    },
+    {
+      "episode_id": "ep_0107",
+      "seed": 4053,
+      "n_steps": 262,
+      "steps_sha256": "6bd44d1b26a507abe444e50d858f3770f55ef14ef5a148ca157a333d399cc169"
+    },
+    {
+      "episode_id": "ep_0108",
+      "seed": 4056,
+      "n_steps": 224,
+      "steps_sha256": "7aa40116eda6a1a6ddc912a6cab8542b4a00c7b273935858d107e15aee022e79"
+    },
+    {
+      "episode_id": "ep_0109",
+      "seed": 4057,
+      "n_steps": 256,
+      "steps_sha256": "ef223f27dfa85ed64402981919127afc759712abdfd14853abacf531aa7c5f53"
+    },
+    {
+      "episode_id": "ep_0110",
+      "seed": 4058,
+      "n_steps": 264,
+      "steps_sha256": "c333a213bc6158422042ff1025c32edc9e0232420cf8c13e13f7e0a511d92dc3"
+    },
+    {
+      "episode_id": "ep_0111",
+      "seed": 4060,
+      "n_steps": 243,
+      "steps_sha256": "7d99a3cb729166fb37957c76e9c9dc6654af755660c08679d2146fdc19e2633c"
+    },
+    {
+      "episode_id": "ep_0112",
+      "seed": 4061,
+      "n_steps": 248,
+      "steps_sha256": "da34507f605200fda14530c05df64b083d6cd170cdb06d51819e784780066daa"
+    },
+    {
+      "episode_id": "ep_0113",
+      "seed": 4062,
+      "n_steps": 266,
+      "steps_sha256": "13123624e6f1365dbd08d992098ee35f17e97963466545347ba5b538f9650664"
+    },
+    {
+      "episode_id": "ep_0114",
+      "seed": 4064,
+      "n_steps": 249,
+      "steps_sha256": "37025205555bcac34c18f5de332fe53f34576510bb1c261921c85aa5496a6b73"
+    },
+    {
+      "episode_id": "ep_0116",
+      "seed": 4066,
+      "n_steps": 265,
+      "steps_sha256": "a5bf33e0a1b42d6a6f03554b014d3c2e0725de58bbdb8407253ac04e96eb299b"
+    },
+    {
+      "episode_id": "ep_0117",
+      "seed": 4067,
+      "n_steps": 249,
+      "steps_sha256": "da639768de40eadc06f3e8bd9be115267a1c36c9ddd37366557520fa8c543111"
+    },
+    {
+      "episode_id": "ep_0118",
+      "seed": 4071,
+      "n_steps": 269,
+      "steps_sha256": "6642387c8cecd706e2d2d0a8411fc91121c63dfdd9c7be0cf6bb45454be0395b"
+    },
+    {
+      "episode_id": "ep_0119",
+      "seed": 4074,
+      "n_steps": 265,
+      "steps_sha256": "d07ebc1f349b83c8de02c1ad7b67b03fe8e6d6e19c50e06a41c8acf44903b2d8"
+    },
+    {
+      "episode_id": "ep_0120",
+      "seed": 4075,
+      "n_steps": 235,
+      "steps_sha256": "f30ef39e6183c052494f8cea8d382cc39065f801a47172b767e5325dc0cab29c"
+    },
+    {
+      "episode_id": "ep_0121",
+      "seed": 4078,
+      "n_steps": 271,
+      "steps_sha256": "9e406f71f82b3a60844b49298ff177f04c8fa672f89caec3b45396775ac2b304"
+    },
+    {
+      "episode_id": "ep_0122",
+      "seed": 4079,
+      "n_steps": 236,
+      "steps_sha256": "b2855c4c34c453fee5ebb2e4aed6622b81471fcd6ebbbc390d312a241d009cdf"
+    },
+    {
+      "episode_id": "ep_0123",
+      "seed": 4080,
+      "n_steps": 234,
+      "steps_sha256": "77da6fbde1f82c9c79dba56a89d66f4b992b3b9df011333239f7c5860be3761d"
+    },
+    {
+      "episode_id": "ep_0124",
+      "seed": 4081,
+      "n_steps": 246,
+      "steps_sha256": "6b2175978e4ab3c5e1a78622ad9a081ec73df55f13d399786fd2e4890c5dab5f"
+    },
+    {
+      "episode_id": "ep_0125",
+      "seed": 4082,
+      "n_steps": 260,
+      "steps_sha256": "3a0fcd0da471a2c40866036de8c03648eabb79585768fb76f4286210ee589a90"
+    },
+    {
+      "episode_id": "ep_0126",
+      "seed": 4083,
+      "n_steps": 269,
+      "steps_sha256": "dcb9d11df4a3ad987ac30d802d37dc83ac0b1c5a7351dc5e2b9660d353ec7f3a"
+    },
+    {
+      "episode_id": "ep_0127",
+      "seed": 4084,
+      "n_steps": 266,
+      "steps_sha256": "d28be757e600eeab4ea7f73484798a39499831aa63273bc9599d437e3ce8bb09"
+    },
+    {
+      "episode_id": "ep_0128",
+      "seed": 4085,
+      "n_steps": 248,
+      "steps_sha256": "fc82e5fc2da8cc99feab8dbdf98ba10956c7bdef5812096821cbc5e3c3f49fed"
+    },
+    {
+      "episode_id": "ep_0129",
+      "seed": 4086,
+      "n_steps": 228,
+      "steps_sha256": "3a9b01745edf8762bb203e6317f8389d49608b97d02f1bed8687366be1fad6f7"
+    },
+    {
+      "episode_id": "ep_0130",
+      "seed": 4088,
+      "n_steps": 245,
+      "steps_sha256": "70c0e7a2d16ebe357262227ce7e10a4995d488c925056df8f3b801d960cba7e3"
+    },
+    {
+      "episode_id": "ep_0131",
+      "seed": 4090,
+      "n_steps": 244,
+      "steps_sha256": "e4a82507cdd78c629dd406fabe468f0df185ea6f941b408963f7428d67835f44"
+    },
+    {
+      "episode_id": "ep_0132",
+      "seed": 4092,
+      "n_steps": 236,
+      "steps_sha256": "520c9567aafb52c7b27f57843ccec23dc3c928c65465c732d7f3e8307c968b13"
+    },
+    {
+      "episode_id": "ep_0133",
+      "seed": 4093,
+      "n_steps": 261,
+      "steps_sha256": "92529ef6710519902bc320d6b16ea879b02d2862a804ad0273b80a400d6c1f1a"
+    },
+    {
+      "episode_id": "ep_0134",
+      "seed": 4094,
+      "n_steps": 246,
+      "steps_sha256": "58a8c9aa258e09d4fde9092e17b04b8d69648431e8ec4d3c27923f0f473029f6"
+    },
+    {
+      "episode_id": "ep_0135",
+      "seed": 4095,
+      "n_steps": 249,
+      "steps_sha256": "f2f52cfdee84e8294c8b776f1b2e9cab9e3af70091f0741716fe8be87bd310db"
+    },
+    {
+      "episode_id": "ep_0136",
+      "seed": 4097,
+      "n_steps": 245,
+      "steps_sha256": "570c7296837bc2f709813411215a99b7ecf2ec1a0767cbfff12326f521675013"
+    },
+    {
+      "episode_id": "ep_0137",
+      "seed": 4100,
+      "n_steps": 254,
+      "steps_sha256": "9cead5164b883c69c324d00f0aa809920d282b48b7ecbd44f50824f95fe7d143"
+    },
+    {
+      "episode_id": "ep_0138",
+      "seed": 4101,
+      "n_steps": 252,
+      "steps_sha256": "07a802b0709849fea31f492a56ac4e873013a4c31a12389c76ba6f37bbe1de23"
+    },
+    {
+      "episode_id": "ep_0139",
+      "seed": 4106,
+      "n_steps": 261,
+      "steps_sha256": "c827df8dea85b0c0a193eccc4dc14b067d55ff0602aab7ec77ba5f79fb7198cf"
+    },
+    {
+      "episode_id": "ep_0140",
+      "seed": 4107,
+      "n_steps": 246,
+      "steps_sha256": "ebd6f09e51abc55b428e80edba7fc708b2ca9e649348ca1044ab871186549424"
+    },
+    {
+      "episode_id": "ep_0141",
+      "seed": 4108,
+      "n_steps": 244,
+      "steps_sha256": "fc6a923f63aac866e0add117ae2962d0171753ab96f76d6a5b2eec85021d7df1"
+    },
+    {
+      "episode_id": "ep_0142",
+      "seed": 4110,
+      "n_steps": 249,
+      "steps_sha256": "6819b332e54fe850babbc69d2a6f6c797dd42631fb5340b6f922f8114ec55c97"
+    },
+    {
+      "episode_id": "ep_0143",
+      "seed": 4111,
+      "n_steps": 259,
+      "steps_sha256": "ac750e857b7c1e4ff2fa1b5ec75a18330673221dc7ebe5a556ca3d93d1daafd1"
+    },
+    {
+      "episode_id": "ep_0144",
+      "seed": 4116,
+      "n_steps": 249,
+      "steps_sha256": "9e74fa1096708cfc38e90bfb08fdfd7c7407d3999c0bbd20977d49e83f5a6eaa"
+    },
+    {
+      "episode_id": "ep_0145",
+      "seed": 4119,
+      "n_steps": 239,
+      "steps_sha256": "946d4080fbda7a3061cae08453479a99bdc855c24071a2140bbbbd0e238be02e"
+    },
+    {
+      "episode_id": "ep_0147",
+      "seed": 4123,
+      "n_steps": 250,
+      "steps_sha256": "4cc7f97c591a170390f91466006eb339accb201cea1b79318800f8c81b5a73dc"
+    },
+    {
+      "episode_id": "ep_0148",
+      "seed": 4126,
+      "n_steps": 243,
+      "steps_sha256": "b724afef83f63ced838f8de2938c5d24800240dc292d9b0d29393cd93b963ee0"
+    },
+    {
+      "episode_id": "ep_0149",
+      "seed": 4129,
+      "n_steps": 253,
+      "steps_sha256": "17392036ba09c728ddf86a9b7a4853120765844399144f1062f3bb2890cf5def"
+    },
+    {
+      "episode_id": "ep_0150",
+      "seed": 4135,
+      "n_steps": 246,
+      "steps_sha256": "04cf2ce9c177ab9fc9f0efcf03c95787a1dd2aba05437a1c0cbe69b85a8e28e9"
+    },
+    {
+      "episode_id": "ep_0151",
+      "seed": 4138,
+      "n_steps": 254,
+      "steps_sha256": "62149748611e3d881e31dab5f6269701289ffdbcbc9e65e07efced8d1e84c718"
+    },
+    {
+      "episode_id": "ep_0152",
+      "seed": 4140,
+      "n_steps": 244,
+      "steps_sha256": "f2111107eeb5bd4fdc98d0c4d328f7acdfe6f352accb0718752159a065e94b12"
+    },
+    {
+      "episode_id": "ep_0153",
+      "seed": 4141,
+      "n_steps": 254,
+      "steps_sha256": "05825116454f6fa4cc1c5462fd0cd126955c97f4505607601c694e48f37fcc35"
+    },
+    {
+      "episode_id": "ep_0154",
+      "seed": 4143,
+      "n_steps": 246,
+      "steps_sha256": "b2c6c512bed70048ab0d98c8160775bebd155ad5ce01d515e99efe2e68b8a80e"
+    },
+    {
+      "episode_id": "ep_0155",
+      "seed": 4145,
+      "n_steps": 241,
+      "steps_sha256": "6b74ab7237f526f49471e69b4ea77bf1a3d7f5f9b9d7f4e97183fa12d5c12c40"
+    },
+    {
+      "episode_id": "ep_0156",
+      "seed": 4147,
+      "n_steps": 266,
+      "steps_sha256": "0b088e3acc53861f0e43694be4e1d206cb1dbfbb567ebe0a45e71c6197ffef65"
+    },
+    {
+      "episode_id": "ep_0157",
+      "seed": 4149,
+      "n_steps": 256,
+      "steps_sha256": "371695ac6ac610af0f6993c71b5ed15341090d9b16bd68a7a029a1a1d2285270"
+    },
+    {
+      "episode_id": "ep_0159",
+      "seed": 4151,
+      "n_steps": 253,
+      "steps_sha256": "02c98f554447f9e8382d603d3ddcdddc86ba4c19ee220a9e28821956f890cc4d"
+    },
+    {
+      "episode_id": "ep_0160",
+      "seed": 4152,
+      "n_steps": 269,
+      "steps_sha256": "e7e70f6273e98c8a7d41a74419faf25427fd16187e150a28aa1abe16556dc154"
+    }
+  ],
+  "sources": {
+    "menagerie_commit": "526cc497b73413ecd990200b926be9357c6e6b26",
+    "attempts_sha256": "e8ba556b72db7200ab10bbbbda8d614f569075acfea8f4fb984b3ecd96083e31"
+  },
+  "content_digest": "4387735485bdccedd3b4df2b09ebfa1f710d23aa89002ef42f79ae6213f71497",
+  "runtime": {
+    "workers": 4,
+    "git_commit": "e806e55"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "numpy": "2.5.5",
+    "mujoco": "4.1.0"
+  },
+  "timing": {
+    "qc_wall_s": 1.7166,
+    "dedup_wall_s": 0.1041,
+    "total_wall_s": 2.2845
+  },
+  "created_at": "2026-12-12T12:24:17Z"
+}

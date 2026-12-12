@@ -1,0 +1,8 @@
+# CPU-only environment (Linux / WSL2 Ubuntu). Verified on Python 3.12 / 3.14:
+# mujoco 4.1.0, numpy >= 2.0, pillow >= 11.0, pytest >= 8.0, torch >= 2.0 (+cpu)
+# Note: CPU-only PyTorch is installed by scripts/setup_env.sh (and CI) via:
+#   pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.0"
+numpy>=2.0
+pillow>=11.0
+mujoco==4.1.0
+pytest>=8.0

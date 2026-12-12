@@ -1,0 +1,45 @@
+{
+  "task": "push_cube_lowdim",
+  "policy_name": "push_comp_delay_100ms",
+  "policy_kind": "bc",
+  "overall": {
+    "n": 50,
+    "success": 36,
+    "success_rate": 0.72,
+    "success_pct": 72.0
+  },
+  "by_family": {
+    "P1_id_standard": {
+      "n": 20,
+      "success": 15,
+      "success_rate": 0.75,
+      "success_pct": 75.0,
+      "mean_final_dist_xy_m": 0.0218
+    },
+    "P2_ood_position": {
+      "n": 15,
+      "success": 11,
+      "success_rate": 0.733333,
+      "success_pct": 73.33,
+      "mean_final_dist_xy_m": 0.0201
+    },
+    "P3_dynamics_shift": {
+      "n": 15,
+      "success": 10,
+      "success_rate": 0.666667,
+      "success_pct": 66.67,
+      "mean_final_dist_xy_m": 0.0365
+    }
+  },
+  "failure_buckets": {
+    "P_F4_final_offset": 10,
+    "P_F5_no_retreat": 4
+  },
+  "eval_control": {
+    "exec_steps": 1,
+    "temporal_ensemble_m": 0.05,
+    "action_delay_ms": 100,
+    "delay_compensation": true
+  },
+  "eval_wall_s": 10.56
+}

@@ -1,0 +1,44 @@
+{
+  "task": "push_cube_lowdim",
+  "policy_name": "push_random_baseline",
+  "policy_kind": "random",
+  "overall": {
+    "n": 50,
+    "success": 0,
+    "success_rate": 0.0,
+    "success_pct": 0.0
+  },
+  "by_family": {
+    "P1_id_standard": {
+      "n": 20,
+      "success": 0,
+      "success_rate": 0.0,
+      "success_pct": 0.0,
+      "mean_final_dist_xy_m": 0.2015
+    },
+    "P2_ood_position": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "success_pct": 0.0,
+      "mean_final_dist_xy_m": 0.2933
+    },
+    "P3_dynamics_shift": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "success_pct": 0.0,
+      "mean_final_dist_xy_m": 0.2239
+    }
+  },
+  "failure_buckets": {
+    "P_F1_approach_miss": 50
+  },
+  "eval_control": {
+    "exec_steps": 1,
+    "temporal_ensemble_m": 0.05,
+    "action_delay_ms": 0,
+    "delay_compensation": false
+  },
+  "eval_wall_s": 14.15
+}

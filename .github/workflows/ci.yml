@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-and-smoke-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install CPU-only PyTorch and requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.0"
+          pip install -r requirements.txt
+
+      - name: Sparse-clone pinned MuJoCo Menagerie Panda asset
+        run: |
+          MENAGERIE_DIR="${RUNNER_TEMP}/mujoco_menagerie"
+          echo "MENAGERIE=${MENAGERIE_DIR}" >> "$GITHUB_ENV"
+          MENAGERIE_COMMIT="$(tr -d '\r\n' < configs/menagerie_commit.txt)"
+          git clone --depth 1 --filter=blob:none --sparse \
+            https://github.com/google-deepmind/mujoco_menagerie.git "${MENAGERIE_DIR}"
+          cd "${MENAGERIE_DIR}"
+          git sparse-checkout set franka_emika_panda
+          git fetch --depth 1 origin "${MENAGERIE_COMMIT}" || true
+          git checkout "${MENAGERIE_COMMIT}"
+          git rev-parse HEAD
+
+      - name: Run pytest unit and integration suite
+        run: pytest -v tests/
+
+      - name: Run cross-task deterministic smoke eval (pick_place + push_cube)
+        run: python scripts/09_smoke_eval.py --n-seeds 4 --workers 2

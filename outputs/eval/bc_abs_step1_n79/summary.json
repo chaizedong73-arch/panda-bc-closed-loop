@@ -1,0 +1,95 @@
+{
+  "policy_name": "bc_abs_step1_n79",
+  "policy_kind": "bc",
+  "checkpoint": {
+    "path": "outputs/checkpoints/bc_abs_step1_n79/policy.pt",
+    "sha256": "a3b91b8deeab33defc6c1e382822c8605d7d23c1d8309a1d5636d60ce846eb1a",
+    "manifest": {
+      "version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+      "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+      "n_episodes_used": 79,
+      "n_train_episodes": 71,
+      "n_val_episodes": 8,
+      "n_train_steps": 17264,
+      "n_val_steps": 1947
+    },
+    "config": {
+      "obs_mode": "absolute_only",
+      "action_mode": "abs",
+      "chunk_len": 1,
+      "hidden_dim": 256,
+      "epochs": 120,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "obs_noise_std": 0.005,
+      "gripper_loss_weight": 2.0,
+      "max_episodes": 0,
+      "val_fraction": 0.1,
+      "seed": 42,
+      "threads": 4
+    }
+  },
+  "git_commit": "1e89985",
+  "triple": {
+    "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+    "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+    "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+  },
+  "overall": {
+    "n": 50,
+    "success": 0,
+    "success_rate": 0.0,
+    "success_pct": 0.0
+  },
+  "by_family": {
+    "T1_id_standard": {
+      "n": 20,
+      "success": 0,
+      "success_rate": 0.0,
+      "milestones_rate": {
+        "reached": 0.35,
+        "grasped": 0.2,
+        "lifted": 0.0,
+        "placed": 0.0
+      },
+      "mean_final_dist_xy_m": 0.2489,
+      "mean_steps": 300.0
+    },
+    "T2_ood_position": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "milestones_rate": {
+        "reached": 0.0667,
+        "grasped": 0.0,
+        "lifted": 0.0,
+        "placed": 0.0
+      },
+      "mean_final_dist_xy_m": 0.3855,
+      "mean_steps": 300.0
+    },
+    "T3_dynamics_shift": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "milestones_rate": {
+        "reached": 0.4667,
+        "grasped": 0.2667,
+        "lifted": 0.0,
+        "placed": 0.0
+      },
+      "mean_final_dist_xy_m": 0.226,
+      "mean_steps": 300.0
+    }
+  },
+  "failure_buckets": {
+    "F2_grasp_miss_or_slip": 15,
+    "F1_approach_drift": 35
+  },
+  "root_causes": {
+    "control_frequency_or_dynamics": 15,
+    "model_compounding_error": 35
+  },
+  "eval_wall_s": 8.27
+}

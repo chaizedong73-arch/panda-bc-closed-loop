@@ -1,0 +1,48 @@
+{
+  "task": "push_cube_lowdim",
+  "policy_name": "push_raw_exec_1",
+  "policy_kind": "bc",
+  "overall": {
+    "n": 50,
+    "success": 2,
+    "success_rate": 0.04,
+    "success_pct": 4.0
+  },
+  "by_family": {
+    "P1_id_standard": {
+      "n": 20,
+      "success": 1,
+      "success_rate": 0.05,
+      "success_pct": 5.0,
+      "mean_final_dist_xy_m": 0.1423
+    },
+    "P2_ood_position": {
+      "n": 15,
+      "success": 1,
+      "success_rate": 0.066667,
+      "success_pct": 6.67,
+      "mean_final_dist_xy_m": 0.1604
+    },
+    "P3_dynamics_shift": {
+      "n": 15,
+      "success": 0,
+      "success_rate": 0.0,
+      "success_pct": 0.0,
+      "mean_final_dist_xy_m": 0.1474
+    }
+  },
+  "failure_buckets": {
+    "P_F5_no_retreat": 10,
+    "P_F2_no_contact": 14,
+    "P_F1_approach_miss": 13,
+    "P_F4_final_offset": 8,
+    "P_F3_push_slip_or_stall": 3
+  },
+  "eval_control": {
+    "exec_steps": 1,
+    "temporal_ensemble_m": null,
+    "action_delay_ms": 0,
+    "delay_compensation": false
+  },
+  "eval_wall_s": 10.67
+}

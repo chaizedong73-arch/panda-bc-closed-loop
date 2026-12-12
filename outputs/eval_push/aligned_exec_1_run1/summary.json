@@ -1,0 +1,45 @@
+{
+  "task": "push_cube_lowdim",
+  "policy_name": "push_aligned_exec_1_run1",
+  "policy_kind": "bc",
+  "overall": {
+    "n": 50,
+    "success": 33,
+    "success_rate": 0.66,
+    "success_pct": 66.0
+  },
+  "by_family": {
+    "P1_id_standard": {
+      "n": 20,
+      "success": 13,
+      "success_rate": 0.65,
+      "success_pct": 65.0,
+      "mean_final_dist_xy_m": 0.0283
+    },
+    "P2_ood_position": {
+      "n": 15,
+      "success": 11,
+      "success_rate": 0.733333,
+      "success_pct": 73.33,
+      "mean_final_dist_xy_m": 0.0207
+    },
+    "P3_dynamics_shift": {
+      "n": 15,
+      "success": 9,
+      "success_rate": 0.6,
+      "success_pct": 60.0,
+      "mean_final_dist_xy_m": 0.0363
+    }
+  },
+  "failure_buckets": {
+    "P_F4_final_offset": 13,
+    "P_F5_no_retreat": 4
+  },
+  "eval_control": {
+    "exec_steps": 1,
+    "temporal_ensemble_m": 0.05,
+    "action_delay_ms": 0,
+    "delay_compensation": false
+  },
+  "eval_wall_s": 10.46
+}

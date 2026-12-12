@@ -1,0 +1,154 @@
+{
+  "manifest_version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+  "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+  "counts": {
+    "input": 80,
+    "qc_passed": 79,
+    "after_dedup": 79,
+    "kept": 79,
+    "rejected": 1
+  },
+  "collection_yield": {
+    "total_attempts": 130,
+    "successful_episodes": 80,
+    "failed_attempts": 50,
+    "collection_yield_rate": 0.615385
+  },
+  "dedup_stats": {
+    "input": 79,
+    "removed_total": 0,
+    "by_kind": {
+      "exact": 0,
+      "trajectory_near": 0
+    },
+    "candidate_pairs_traj": 0,
+    "kept": 79
+  },
+  "issue_counts": {
+    "CUBE_TELEPORT": 1
+  },
+  "aggregate_metrics": {
+    "total_steps": 19211,
+    "steps_min_mean_max": [
+      227,
+      243.2,
+      259
+    ],
+    "dt_sim_max_abs_err_s": 0.0,
+    "max_dq_step_rad_worst": 0.04543,
+    "max_dee_step_m_worst": 0.01103,
+    "final_dist_xy_m_mean_max": [
+      0.0167,
+      0.0249
+    ],
+    "qc_pass_rate": 0.9875,
+    "dedup_remove_rate": 0.0,
+    "final_retention_rate": 0.9875
+  },
+  "timing": {
+    "qc_wall_s": 5.9947,
+    "dedup_wall_s": 0.3599,
+    "total_wall_s": 7.9725
+  },
+  "manifest_path": "manifests/v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1.json",
+  "fault_injection_self_test": {
+    "all_caught": true,
+    "n_cases": 7,
+    "n_caught": 7,
+    "cases": [
+      {
+        "fault": "dropped_frame",
+        "expected_codes": [
+          "DROPPED_SIM_STEP",
+          "INDEX_GAP_OR_ORDER"
+        ],
+        "detected_codes": [
+          "DROPPED_SIM_STEP",
+          "INDEX_GAP_OR_ORDER",
+          "SIM_TIME_DRIFT"
+        ],
+        "caught": true
+      },
+      {
+        "fault": "sim_time_drift",
+        "expected_codes": [
+          "REL_TIME_MISMATCH",
+          "SIM_TIME_DRIFT"
+        ],
+        "detected_codes": [
+          "REL_TIME_MISMATCH",
+          "SIM_TIME_DRIFT"
+        ],
+        "caught": true
+      },
+      {
+        "fault": "ee_trajectory_jump",
+        "expected_codes": [
+          "EE_TRAJECTORY_JUMP",
+          "GRASP_FRAME_MISMATCH"
+        ],
+        "detected_codes": [
+          "EE_TRAJECTORY_JUMP",
+          "GRASP_FRAME_MISMATCH"
+        ],
+        "caught": true
+      },
+      {
+        "fault": "nan_state",
+        "expected_codes": [
+          "NON_FINITE_VALUE"
+        ],
+        "detected_codes": [
+          "NON_FINITE_VALUE"
+        ],
+        "caught": true
+      },
+      {
+        "fault": "cube_teleport",
+        "expected_codes": [
+          "CUBE_TELEPORT"
+        ],
+        "detected_codes": [
+          "CUBE_TELEPORT"
+        ],
+        "caught": true
+      },
+      {
+        "fault": "joint_jump",
+        "expected_codes": [
+          "JOINT_JUMP"
+        ],
+        "detected_codes": [
+          "JOINT_JUMP"
+        ],
+        "caught": true
+      },
+      {
+        "fault": "checksum_tamper",
+        "expected_codes": [
+          "CHECKSUM_MISMATCH"
+        ],
+        "detected_codes": [
+          "CHECKSUM_MISMATCH"
+        ],
+        "caught": true
+      }
+    ]
+  },
+  "dedup_self_test": {
+    "all_caught": true,
+    "exact_caught": true,
+    "trajectory_near_caught": true,
+    "canonical_kept": [
+      "ep_0001"
+    ]
+  },
+  "rerun_verify": {
+    "workers_run1": 4,
+    "workers_run2": 1,
+    "version_match": true,
+    "digests_match": true,
+    "content_digest_match": true,
+    "identical": true
+  }
+}

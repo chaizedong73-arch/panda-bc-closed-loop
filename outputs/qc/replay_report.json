@@ -1,0 +1,92 @@
+{
+  "manifest_version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+  "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+  "n_replayed": 10,
+  "n_replay_success": 10,
+  "replay_success_rate": 1.0,
+  "max_qpos_err_rad": 5.1e-05,
+  "max_ee_err_m": 3.5e-05,
+  "max_cube_err_m": 0.001278,
+  "episodes": [
+    {
+      "episode_id": "ep_0001",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0233,
+      "max_qpos_err_rad": 2.1e-05,
+      "max_ee_err_m": 2.2e-05,
+      "max_cube_err_m": 0.000438
+    },
+    {
+      "episode_id": "ep_0002",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0205,
+      "max_qpos_err_rad": 1.1e-05,
+      "max_ee_err_m": 1.2e-05,
+      "max_cube_err_m": 0.000534
+    },
+    {
+      "episode_id": "ep_0003",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0183,
+      "max_qpos_err_rad": 4.8e-05,
+      "max_ee_err_m": 1.1e-05,
+      "max_cube_err_m": 0.000987
+    },
+    {
+      "episode_id": "ep_0004",
+      "replay_success": true,
+      "final_dist_xy_m": 0.009,
+      "max_qpos_err_rad": 5.1e-05,
+      "max_ee_err_m": 9e-06,
+      "max_cube_err_m": 0.000519
+    },
+    {
+      "episode_id": "ep_0005",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0147,
+      "max_qpos_err_rad": 3e-05,
+      "max_ee_err_m": 3.5e-05,
+      "max_cube_err_m": 0.000334
+    },
+    {
+      "episode_id": "ep_0006",
+      "replay_success": true,
+      "final_dist_xy_m": 0.008,
+      "max_qpos_err_rad": 2.9e-05,
+      "max_ee_err_m": 6e-06,
+      "max_cube_err_m": 0.001054
+    },
+    {
+      "episode_id": "ep_0007",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0191,
+      "max_qpos_err_rad": 6e-06,
+      "max_ee_err_m": 8e-06,
+      "max_cube_err_m": 0.000181
+    },
+    {
+      "episode_id": "ep_0008",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0188,
+      "max_qpos_err_rad": 1e-05,
+      "max_ee_err_m": 1.1e-05,
+      "max_cube_err_m": 0.001278
+    },
+    {
+      "episode_id": "ep_0009",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0046,
+      "max_qpos_err_rad": 1.6e-05,
+      "max_ee_err_m": 6e-06,
+      "max_cube_err_m": 0.00059
+    },
+    {
+      "episode_id": "ep_0010",
+      "replay_success": true,
+      "final_dist_xy_m": 0.0163,
+      "max_qpos_err_rad": 1e-06,
+      "max_ee_err_m": 1e-06,
+      "max_cube_err_m": 1e-06
+    }
+  ]
+}

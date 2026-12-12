@@ -1,0 +1,98 @@
+{
+  "policy_name": "bc_rel_chunk8_n79_run1",
+  "policy_kind": "bc",
+  "checkpoint": {
+    "path": "outputs/checkpoints/bc_rel_chunk8_n79/policy.pt",
+    "sha256": "d2c6f8a89d976aec7444c1b91b580b14495527a838f03d5b9715703274778b08",
+    "manifest": {
+      "version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+      "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+      "n_episodes_used": 79,
+      "n_train_episodes": 71,
+      "n_val_episodes": 8,
+      "n_train_steps": 17264,
+      "n_val_steps": 1947
+    },
+    "config": {
+      "obs_mode": "relative",
+      "action_mode": "delta",
+      "chunk_len": 8,
+      "hidden_dim": 256,
+      "epochs": 120,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "obs_noise_std": 0.005,
+      "gripper_loss_weight": 2.0,
+      "max_episodes": 0,
+      "val_fraction": 0.1,
+      "seed": 42,
+      "threads": 4
+    }
+  },
+  "git_commit": "1e89985",
+  "triple": {
+    "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+    "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+    "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+  },
+  "overall": {
+    "n": 50,
+    "success": 16,
+    "success_rate": 0.32,
+    "success_pct": 32.0
+  },
+  "by_family": {
+    "T1_id_standard": {
+      "n": 20,
+      "success": 12,
+      "success_rate": 0.6,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 1.0,
+        "lifted": 1.0,
+        "placed": 0.9
+      },
+      "mean_final_dist_xy_m": 0.0309,
+      "mean_steps": 249.3
+    },
+    "T2_ood_position": {
+      "n": 15,
+      "success": 2,
+      "success_rate": 0.133333,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 1.0,
+        "lifted": 1.0,
+        "placed": 0.2667
+      },
+      "mean_final_dist_xy_m": 0.0777,
+      "mean_steps": 288.1
+    },
+    "T3_dynamics_shift": {
+      "n": 15,
+      "success": 2,
+      "success_rate": 0.133333,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 1.0,
+        "lifted": 0.3333,
+        "placed": 0.2667
+      },
+      "mean_final_dist_xy_m": 0.1757,
+      "mean_steps": 291.7
+    }
+  },
+  "failure_buckets": {
+    "F4_placement_offset": 14,
+    "F3_transport_drop": 9,
+    "F2_grasp_miss_or_slip": 10,
+    "F5_release_or_timeout": 1
+  },
+  "root_causes": {
+    "action_adaptation": 14,
+    "control_frequency_or_dynamics": 19,
+    "observation_aliasing": 1
+  },
+  "eval_wall_s": 11.41
+}

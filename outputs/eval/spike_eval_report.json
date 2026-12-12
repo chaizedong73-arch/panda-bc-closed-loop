@@ -1,0 +1,968 @@
+{
+  "triple": {
+    "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+    "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+    "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+  },
+  "spike_verdict": {
+    "decision": "CONTINUE",
+    "kill_1_same_seed_diff_le_20pct": true,
+    "kill_2_bc_n50_beats_random_by_ge_10pt": true,
+    "kill_2_bc_n79_beats_random_by_ge_10pt": true,
+    "random_t1_id_pct": 0.0,
+    "random_overall_pct": 0.0,
+    "bc_spike_n50_t1_id_pct": 60.0,
+    "bc_spike_n50_overall_pct": 30.0,
+    "bc_rel_chunk8_n79_t1_id_pct": 60.0,
+    "bc_rel_chunk8_n79_overall_pct": 32.0,
+    "bc_abs_step1_n79_t1_id_pct": 0.0,
+    "bc_abs_step1_n79_overall_pct": 0.0
+  },
+  "dual_run_consistency": {
+    "bc_rel_chunk8_n79": {
+      "n_seeds": 50,
+      "run1_overall_pct": 32.0,
+      "run2_overall_pct": 32.0,
+      "overall_abs_diff_pct": 0.0,
+      "run1_t1_id_pct": 60.0,
+      "run2_t1_id_pct": 60.0,
+      "t1_id_abs_diff_pct": 0.0,
+      "per_seed_agreement_rate": 1.0,
+      "mismatched_seeds": [],
+      "max_final_cube_pos_diff_m": 0.0,
+      "spike_kill_consistency_pass": true,
+      "strict_exact_match": true
+    },
+    "bc_spike_n50": {
+      "n_seeds": 50,
+      "run1_overall_pct": 30.0,
+      "run2_overall_pct": 30.0,
+      "overall_abs_diff_pct": 0.0,
+      "run1_t1_id_pct": 60.0,
+      "run2_t1_id_pct": 60.0,
+      "t1_id_abs_diff_pct": 0.0,
+      "per_seed_agreement_rate": 1.0,
+      "mismatched_seeds": [],
+      "max_final_cube_pos_diff_m": 0.0,
+      "spike_kill_consistency_pass": true,
+      "strict_exact_match": true
+    }
+  },
+  "summaries": {
+    "random_baseline": {
+      "policy_name": "random_baseline",
+      "policy_kind": "random",
+      "checkpoint": null,
+      "git_commit": "1e89985",
+      "triple": {
+        "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+        "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+        "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+      },
+      "overall": {
+        "n": 50,
+        "success": 0,
+        "success_rate": 0.0,
+        "success_pct": 0.0
+      },
+      "by_family": {
+        "T1_id_standard": {
+          "n": 20,
+          "success": 0,
+          "success_rate": 0.0,
+          "milestones_rate": {
+            "reached": 0.0,
+            "grasped": 0.0,
+            "lifted": 0.0,
+            "placed": 0.0
+          },
+          "mean_final_dist_xy_m": 0.2632,
+          "mean_steps": 300.0
+        },
+        "T2_ood_position": {
+          "n": 15,
+          "success": 0,
+          "success_rate": 0.0,
+          "milestones_rate": {
+            "reached": 0.0,
+            "grasped": 0.0,
+            "lifted": 0.0,
+            "placed": 0.0
+          },
+          "mean_final_dist_xy_m": 0.3851,
+          "mean_steps": 300.0
+        },
+        "T3_dynamics_shift": {
+          "n": 15,
+          "success": 0,
+          "success_rate": 0.0,
+          "milestones_rate": {
+            "reached": 0.0,
+            "grasped": 0.0,
+            "lifted": 0.0,
+            "placed": 0.0
+          },
+          "mean_final_dist_xy_m": 0.239,
+          "mean_steps": 300.0
+        }
+      },
+      "failure_buckets": {
+        "F1_approach_drift": 50
+      },
+      "root_causes": {
+        "model_compounding_error": 50
+      },
+      "eval_wall_s": 15.83
+    },
+    "bc_spike_n50_run1": {
+      "policy_name": "bc_spike_n50_run1",
+      "policy_kind": "bc",
+      "checkpoint": {
+        "path": "outputs/checkpoints/bc_spike_n50/policy.pt",
+        "sha256": "90cc82780de20432ba46a0ed95066c9b8ffc901ed5130615a7c13940743cf0e1",
+        "manifest": {
+          "version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+          "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+          "n_episodes_used": 50,
+          "n_train_episodes": 45,
+          "n_val_episodes": 5,
+          "n_train_steps": 10906,
+          "n_val_steps": 1218
+        },
+        "config": {
+          "obs_mode": "relative",
+          "action_mode": "delta",
+          "chunk_len": 8,
+          "hidden_dim": 256,
+          "epochs": 120,
+          "batch_size": 256,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "obs_noise_std": 0.005,
+          "gripper_loss_weight": 2.0,
+          "max_episodes": 50,
+          "val_fraction": 0.1,
+          "seed": 42,
+          "threads": 4
+        }
+      },
+      "git_commit": "1e89985",
+      "triple": {
+        "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+        "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+        "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+      },
+      "overall": {
+        "n": 50,
+        "success": 15,
+        "success_rate": 0.3,
+        "success_pct": 30.0
+      },
+      "by_family": {
+        "T1_id_standard": {
+          "n": 20,
+          "success": 12,
+          "success_rate": 0.6,
+          "milestones_rate": {
+            "reached": 1.0,
+            "grasped": 1.0,
+            "lifted": 1.0,
+            "placed": 0.75
+          },
+          "mean_final_dist_xy_m": 0.0368,
+          "mean_steps": 256.2
+        },
+        "T2_ood_position": {
+          "n": 15,
+          "success": 3,
+          "success_rate": 0.2,
+          "milestones_rate": {
+            "reached": 1.0,
+            "grasped": 1.0,
+            "lifted": 1.0,
+            "placed": 0.4
+          },
+          "mean_final_dist_xy_m": 0.2311,
+          "mean_steps": 289.0
+        },
+        "T3_dynamics_shift": {
+          "n": 15,
+          "success": 0,
+          "success_rate": 0.0,
+          "milestones_rate": {
+            "reached": 1.0,
+            "grasped": 1.0,
+            "lifted": 0.4667,
+            "placed": 0.1333
+          },
+          "mean_final_dist_xy_m": 0.1872,
+          "mean_steps": 300.0
+        }
+      },
+      "failure_buckets": {
+        "F5_release_or_timeout": 9,
+        "F4_placement_offset": 8,
+        "F3_transport_drop": 10,
+        "F2_grasp_miss_or_slip": 8
+      },
+      "root_causes": {
+        "observation_aliasing": 9,
+        "action_adaptation": 8,
+        "control_frequency_or_dynamics": 18
+      },
+      "eval_wall_s": 20.54
+    },
+    "bc_rel_chunk8_n79_run1": {
+      "policy_name": "bc_rel_chunk8_n79_run1",
+      "policy_kind": "bc",
+      "checkpoint": {
+        "path": "outputs/checkpoints/bc_rel_chunk8_n79/policy.pt",
+        "sha256": "d2c6f8a89d976aec7444c1b91b580b14495527a838f03d5b9715703274778b08",
+        "manifest": {
+          "version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+          "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+          "n_episodes_used": 79,
+          "n_train_episodes": 71,
+          "n_val_episodes": 8,
+          "n_train_steps": 17264,
+          "n_val_steps": 1947
+        },
+        "config": {
+          "obs_mode": "relative",
+          "action_mode": "delta",
+          "chunk_len": 8,
+          "hidden_dim": 256,
+          "epochs": 120,
+          "batch_size": 256,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "obs_noise_std": 0.005,
+          "gripper_loss_weight": 2.0,
+          "max_episodes": 0,
+          "val_fraction": 0.1,
+          "seed": 42,
+          "threads": 4
+        }
+      },
+      "git_commit": "1e89985",
+      "triple": {
+        "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+        "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+        "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+      },
+      "overall": {
+        "n": 50,
+        "success": 16,
+        "success_rate": 0.32,
+        "success_pct": 32.0
+      },
+      "by_family": {
+        "T1_id_standard": {
+          "n": 20,
+          "success": 12,
+          "success_rate": 0.6,
+          "milestones_rate": {
+            "reached": 1.0,
+            "grasped": 1.0,
+            "lifted": 1.0,
+            "placed": 0.9
+          },
+          "mean_final_dist_xy_m": 0.0309,
+          "mean_steps": 249.3
+        },
+        "T2_ood_position": {
+          "n": 15,
+          "success": 2,
+          "success_rate": 0.133333,
+          "milestones_rate": {
+            "reached": 1.0,
+            "grasped": 1.0,
+            "lifted": 1.0,
+            "placed": 0.2667
+          },
+          "mean_final_dist_xy_m": 0.0777,
+          "mean_steps": 288.1
+        },
+        "T3_dynamics_shift": {
+          "n": 15,
+          "success": 2,
+          "success_rate": 0.133333,
+          "milestones_rate": {
+            "reached": 1.0,
+            "grasped": 1.0,
+            "lifted": 0.3333,
+            "placed": 0.2667
+          },
+          "mean_final_dist_xy_m": 0.1757,
+          "mean_steps": 291.7
+        }
+      },
+      "failure_buckets": {
+        "F4_placement_offset": 14,
+        "F3_transport_drop": 9,
+        "F2_grasp_miss_or_slip": 10,
+        "F5_release_or_timeout": 1
+      },
+      "root_causes": {
+        "action_adaptation": 14,
+        "control_frequency_or_dynamics": 19,
+        "observation_aliasing": 1
+      },
+      "eval_wall_s": 11.41
+    },
+    "bc_abs_step1_n79": {
+      "policy_name": "bc_abs_step1_n79",
+      "policy_kind": "bc",
+      "checkpoint": {
+        "path": "outputs/checkpoints/bc_abs_step1_n79/policy.pt",
+        "sha256": "a3b91b8deeab33defc6c1e382822c8605d7d23c1d8309a1d5636d60ce846eb1a",
+        "manifest": {
+          "version": "v1-panda_pick_place_lowdim-94d4b69cbe-c3b1fa74d1",
+          "content_digest": "7fa2fdc007d665e657fcb284b33e2b8be0fcaed88095c0f8e513fa0faa0b5bab",
+          "n_episodes_used": 79,
+          "n_train_episodes": 71,
+          "n_val_episodes": 8,
+          "n_train_steps": 17264,
+          "n_val_steps": 1947
+        },
+        "config": {
+          "obs_mode": "absolute_only",
+          "action_mode": "abs",
+          "chunk_len": 1,
+          "hidden_dim": 256,
+          "epochs": 120,
+          "batch_size": 256,
+          "lr": 0.001,
+          "weight_decay": 0.0001,
+          "obs_noise_std": 0.005,
+          "gripper_loss_weight": 2.0,
+          "max_episodes": 0,
+          "val_fraction": 0.1,
+          "seed": 42,
+          "threads": 4
+        }
+      },
+      "git_commit": "1e89985",
+      "triple": {
+        "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+        "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+        "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+      },
+      "overall": {
+        "n": 50,
+        "success": 0,
+        "success_rate": 0.0,
+        "success_pct": 0.0
+      },
+      "by_family": {
+        "T1_id_standard": {
+          "n": 20,
+          "success": 0,
+          "success_rate": 0.0,
+          "milestones_rate": {
+            "reached": 0.35,
+            "grasped": 0.2,
+            "lifted": 0.0,
+            "placed": 0.0
+          },
+          "mean_final_dist_xy_m": 0.2489,
+          "mean_steps": 300.0
+        },
+        "T2_ood_position": {
+          "n": 15,
+          "success": 0,
+          "success_rate": 0.0,
+          "milestones_rate": {
+            "reached": 0.0667,
+            "grasped": 0.0,
+            "lifted": 0.0,
+            "placed": 0.0
+          },
+          "mean_final_dist_xy_m": 0.3855,
+          "mean_steps": 300.0
+        },
+        "T3_dynamics_shift": {
+          "n": 15,
+          "success": 0,
+          "success_rate": 0.0,
+          "milestones_rate": {
+            "reached": 0.4667,
+            "grasped": 0.2667,
+            "lifted": 0.0,
+            "placed": 0.0
+          },
+          "mean_final_dist_xy_m": 0.226,
+          "mean_steps": 300.0
+        }
+      },
+      "failure_buckets": {
+        "F2_grasp_miss_or_slip": 15,
+        "F1_approach_drift": 35
+      },
+      "root_causes": {
+        "control_frequency_or_dynamics": 15,
+        "model_compounding_error": 35
+      },
+      "eval_wall_s": 8.27
+    }
+  },
+  "distinct_failure_buckets_observed": [
+    "F1_approach_drift",
+    "F2_grasp_miss_or_slip",
+    "F3_transport_drop",
+    "F4_placement_offset",
+    "F5_release_or_timeout"
+  ],
+  "representative_failure_cases": {
+    "F4_placement_offset": [
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T1_id_standard",
+        "seed": 9000,
+        "cube_xy": [
+          0.3987187388414455,
+          -0.09869900344922393
+        ],
+        "target_xy": [
+          0.5624536787351749,
+          -0.20563097733899943
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": true
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1702,
+        "min_grasp_cube_xy_m": 0.0005,
+        "final_cube_pos": [
+          0.527165,
+          -0.205618,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.0353,
+        "final_gripper_m": 0.04,
+        "cube_released": true,
+        "failure_bucket": "F4_placement_offset",
+        "root_cause": "action_adaptation",
+        "wall_ms": 1492.57
+      },
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T1_id_standard",
+        "seed": 9001,
+        "cube_xy": [
+          0.46027021714465355,
+          0.10507908122296147
+        ],
+        "target_xy": [
+          0.48930711614800215,
+          -0.14852252504913094
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": true
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1768,
+        "min_grasp_cube_xy_m": 0.0004,
+        "final_cube_pos": [
+          0.463511,
+          -0.148969,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.0258,
+        "final_gripper_m": 0.04,
+        "cube_released": true,
+        "failure_bucket": "F4_placement_offset",
+        "root_cause": "action_adaptation",
+        "wall_ms": 1622.8
+      },
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T1_id_standard",
+        "seed": 9005,
+        "cube_xy": [
+          0.3873376350714457,
+          0.06472064474982034
+        ],
+        "target_xy": [
+          0.5973815438987258,
+          -0.18010294332002205
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": true
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1744,
+        "min_grasp_cube_xy_m": 0.0002,
+        "final_cube_pos": [
+          0.566175,
+          -0.181252,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.0312,
+        "final_gripper_m": 0.0398,
+        "cube_released": true,
+        "failure_bucket": "F4_placement_offset",
+        "root_cause": "action_adaptation",
+        "wall_ms": 1158.09
+      }
+    ],
+    "F3_transport_drop": [
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T1_id_standard",
+        "seed": 9010,
+        "cube_xy": [
+          0.41115729302893117,
+          0.022749342960869723
+        ],
+        "target_xy": [
+          0.5105199447717274,
+          -0.15262787672762135
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1851,
+        "min_grasp_cube_xy_m": 0.0022,
+        "final_cube_pos": [
+          0.45661,
+          0.015147,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.1762,
+        "final_gripper_m": 0.0227,
+        "cube_released": false,
+        "failure_bucket": "F3_transport_drop",
+        "root_cause": "control_frequency_or_dynamics",
+        "wall_ms": 1135.75
+      },
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T2_ood_position",
+        "seed": 9100,
+        "cube_xy": [
+          0.44151,
+          0.02425
+        ],
+        "target_xy": [
+          0.57245,
+          -0.36912
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.175,
+        "min_grasp_cube_xy_m": 0.0029,
+        "final_cube_pos": [
+          0.578784,
+          -0.283142,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.0862,
+        "final_gripper_m": 0.04,
+        "cube_released": true,
+        "failure_bucket": "F3_transport_drop",
+        "root_cause": "control_frequency_or_dynamics",
+        "wall_ms": 629.44
+      },
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T2_ood_position",
+        "seed": 9102,
+        "cube_xy": [
+          0.48148,
+          0.23347
+        ],
+        "target_xy": [
+          0.61988,
+          -0.31957
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1557,
+        "min_grasp_cube_xy_m": 0.0009,
+        "final_cube_pos": [
+          0.541558,
+          -0.190402,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.1511,
+        "final_gripper_m": 0.0394,
+        "cube_released": true,
+        "failure_bucket": "F3_transport_drop",
+        "root_cause": "control_frequency_or_dynamics",
+        "wall_ms": 616.58
+      }
+    ],
+    "F2_grasp_miss_or_slip": [
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T3_dynamics_shift",
+        "seed": 9200,
+        "cube_xy": [
+          0.48871504195969945,
+          0.013709092957044977
+        ],
+        "target_xy": [
+          0.4688347628289262,
+          -0.24575932444393653
+        ],
+        "cube_mass_kg": 0.1774,
+        "cube_friction_slide": 0.5088,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": false,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.0386,
+        "min_grasp_cube_xy_m": 0.0002,
+        "final_cube_pos": [
+          0.506905,
+          -0.002337,
+          0.02405
+        ],
+        "final_dist_xy_m": 0.2464,
+        "final_gripper_m": 0.0193,
+        "cube_released": false,
+        "failure_bucket": "F2_grasp_miss_or_slip",
+        "root_cause": "control_frequency_or_dynamics",
+        "wall_ms": 770.62
+      },
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T3_dynamics_shift",
+        "seed": 9201,
+        "cube_xy": [
+          0.3786312014783175,
+          -0.10979030174458759
+        ],
+        "target_xy": [
+          0.5309745164978534,
+          -0.18678210013262106
+        ],
+        "cube_mass_kg": 0.2007,
+        "cube_friction_slide": 0.7674,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": false,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.0272,
+        "min_grasp_cube_xy_m": 0.0003,
+        "final_cube_pos": [
+          0.388763,
+          -0.112179,
+          0.019928
+        ],
+        "final_dist_xy_m": 0.1606,
+        "final_gripper_m": 0.0334,
+        "cube_released": true,
+        "failure_bucket": "F2_grasp_miss_or_slip",
+        "root_cause": "control_frequency_or_dynamics",
+        "wall_ms": 648.72
+      },
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T3_dynamics_shift",
+        "seed": 9202,
+        "cube_xy": [
+          0.4157331674674095,
+          -0.06247907299763068
+        ],
+        "target_xy": [
+          0.47199160608005214,
+          -0.31828238978951584
+        ],
+        "cube_mass_kg": 0.2173,
+        "cube_friction_slide": 1.2079,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": false,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.0266,
+        "min_grasp_cube_xy_m": 0.002,
+        "final_cube_pos": [
+          0.400055,
+          -0.096495,
+          0.019872
+        ],
+        "final_dist_xy_m": 0.2332,
+        "final_gripper_m": 0.0134,
+        "cube_released": false,
+        "failure_bucket": "F2_grasp_miss_or_slip",
+        "root_cause": "control_frequency_or_dynamics",
+        "wall_ms": 747.62
+      }
+    ],
+    "F5_release_or_timeout": [
+      {
+        "policy": "bc_rel_chunk8_n79",
+        "task_family": "T3_dynamics_shift",
+        "seed": 9203,
+        "cube_xy": [
+          0.48938611568084045,
+          0.045605099487080136
+        ],
+        "target_xy": [
+          0.6166060554188812,
+          -0.17877891861993686
+        ],
+        "cube_mass_kg": 0.0915,
+        "cube_friction_slide": 0.7816,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": true
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1669,
+        "min_grasp_cube_xy_m": 0.0012,
+        "final_cube_pos": [
+          0.594517,
+          -0.152515,
+          0.019928
+        ],
+        "final_dist_xy_m": 0.0343,
+        "final_gripper_m": 0.0145,
+        "cube_released": false,
+        "failure_bucket": "F5_release_or_timeout",
+        "root_cause": "observation_aliasing",
+        "wall_ms": 976.19
+      },
+      {
+        "policy": "bc_spike_n50",
+        "task_family": "T1_id_standard",
+        "seed": 9001,
+        "cube_xy": [
+          0.46027021714465355,
+          0.10507908122296147
+        ],
+        "target_xy": [
+          0.48930711614800215,
+          -0.14852252504913094
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1887,
+        "min_grasp_cube_xy_m": 0.0002,
+        "final_cube_pos": [
+          0.506137,
+          -0.134103,
+          0.099212
+        ],
+        "final_dist_xy_m": 0.0222,
+        "final_gripper_m": 0.0198,
+        "cube_released": false,
+        "failure_bucket": "F5_release_or_timeout",
+        "root_cause": "observation_aliasing",
+        "wall_ms": 3485.47
+      },
+      {
+        "policy": "bc_spike_n50",
+        "task_family": "T1_id_standard",
+        "seed": 9007,
+        "cube_xy": [
+          0.40454381073932666,
+          -0.07098938147277241
+        ],
+        "target_xy": [
+          0.5944960115607156,
+          -0.29362656938865883
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": true,
+          "grasped": true,
+          "lifted": true,
+          "placed": true
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.1733,
+        "min_grasp_cube_xy_m": 0.0003,
+        "final_cube_pos": [
+          0.5839,
+          -0.266915,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.0287,
+        "final_gripper_m": 0.0105,
+        "cube_released": false,
+        "failure_bucket": "F5_release_or_timeout",
+        "root_cause": "observation_aliasing",
+        "wall_ms": 1998.8
+      }
+    ],
+    "F1_approach_drift": [
+      {
+        "policy": "bc_abs_step1_n79",
+        "task_family": "T1_id_standard",
+        "seed": 9001,
+        "cube_xy": [
+          0.46027021714465355,
+          0.10507908122296147
+        ],
+        "target_xy": [
+          0.48930711614800215,
+          -0.14852252504913094
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": false,
+          "grasped": false,
+          "lifted": false,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.0198,
+        "min_grasp_cube_xy_m": 0.1005,
+        "final_cube_pos": [
+          0.4603,
+          0.1051,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.2553,
+        "final_gripper_m": 0.0179,
+        "cube_released": false,
+        "failure_bucket": "F1_approach_drift",
+        "root_cause": "model_compounding_error",
+        "wall_ms": 1989.38
+      },
+      {
+        "policy": "bc_abs_step1_n79",
+        "task_family": "T1_id_standard",
+        "seed": 9005,
+        "cube_xy": [
+          0.3873376350714457,
+          0.06472064474982034
+        ],
+        "target_xy": [
+          0.5973815438987258,
+          -0.18010294332002205
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": false,
+          "grasped": false,
+          "lifted": false,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.0198,
+        "min_grasp_cube_xy_m": 0.0381,
+        "final_cube_pos": [
+          0.3873,
+          0.0647,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.3226,
+        "final_gripper_m": 0.0026,
+        "cube_released": false,
+        "failure_bucket": "F1_approach_drift",
+        "root_cause": "model_compounding_error",
+        "wall_ms": 1084.63
+      },
+      {
+        "policy": "bc_abs_step1_n79",
+        "task_family": "T1_id_standard",
+        "seed": 9008,
+        "cube_xy": [
+          0.40763553038797157,
+          0.025403946809001127
+        ],
+        "target_xy": [
+          0.5439384894535202,
+          -0.22813662623547776
+        ],
+        "cube_mass_kg": 0.08,
+        "cube_friction_slide": 1.4,
+        "success": false,
+        "milestones": {
+          "reached": false,
+          "grasped": false,
+          "lifted": false,
+          "placed": false
+        },
+        "n_steps": 300,
+        "max_cube_z_m": 0.0198,
+        "min_grasp_cube_xy_m": 0.0093,
+        "final_cube_pos": [
+          0.4076,
+          0.0254,
+          0.019799
+        ],
+        "final_dist_xy_m": 0.2879,
+        "final_gripper_m": 0.0006,
+        "cube_released": false,
+        "failure_bucket": "F1_approach_drift",
+        "root_cause": "model_compounding_error",
+        "wall_ms": 342.0
+      }
+    ]
+  }
+}

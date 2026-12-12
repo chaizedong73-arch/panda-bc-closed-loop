@@ -1,0 +1,109 @@
+{
+  "policy_name": "uncomp_delay_100ms",
+  "policy_kind": "bc",
+  "checkpoint": {
+    "path": "outputs/checkpoints/bc_v2_aligned_chunk8/policy.pt",
+    "sha256": "c2dea4c99b86bf11ec2f1f4548ea59ea3424a2e10232c4da50ea1c4b6860d1da",
+    "manifest": {
+      "version": "v1-panda_pick_place_v2_balanced-5d177ce33b-c9746222ca",
+      "content_digest": "4387735485bdccedd3b4df2b09ebfa1f710d23aa89002ef42f79ae6213f71497",
+      "n_episodes_used": 156,
+      "n_train_episodes": 140,
+      "n_val_episodes": 16,
+      "n_train_steps": 34439,
+      "n_val_steps": 4016
+    },
+    "config": {
+      "obs_mode": "relative",
+      "action_mode": "delta",
+      "chunk_len": 8,
+      "hidden_dim": 256,
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "obs_noise_std": 0.003,
+      "huber_beta": 0.05,
+      "precision_phase_weight": 2.5,
+      "gripper_loss_weight": 2.0,
+      "max_episodes": 0,
+      "val_fraction": 0.1,
+      "seed": 42,
+      "threads": 4
+    }
+  },
+  "git_commit": "e806e55",
+  "triple": {
+    "hardware": "WSL2 Ubuntu CPU-only (12 logical cores, 9 GB RAM, no GPU)",
+    "concurrency": "workers=4 (capped <= 4 cores, OMP_NUM_THREADS=1/worker)",
+    "input_distribution": "50 fixed unseen seeds: T1_id_standard(20) + T2_ood_position(15) + T3_dynamics_shift(15)"
+  },
+  "overall": {
+    "n": 50,
+    "success": 10,
+    "success_rate": 0.2,
+    "success_pct": 20.0
+  },
+  "by_family": {
+    "T1_id_standard": {
+      "n": 20,
+      "success": 2,
+      "success_rate": 0.1,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 0.95,
+        "lifted": 0.95,
+        "placed": 0.35
+      },
+      "mean_final_dist_xy_m": 0.0715,
+      "mean_steps": 298.3
+    },
+    "T2_ood_position": {
+      "n": 15,
+      "success": 5,
+      "success_rate": 0.333333,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 1.0,
+        "lifted": 1.0,
+        "placed": 0.6667
+      },
+      "mean_final_dist_xy_m": 0.0459,
+      "mean_steps": 297.2
+    },
+    "T3_dynamics_shift": {
+      "n": 15,
+      "success": 3,
+      "success_rate": 0.2,
+      "milestones_rate": {
+        "reached": 1.0,
+        "grasped": 0.7333,
+        "lifted": 0.6667,
+        "placed": 0.2667
+      },
+      "mean_final_dist_xy_m": 0.1381,
+      "mean_steps": 291.3
+    }
+  },
+  "failure_buckets": {
+    "F2_grasp_miss_or_slip": 6,
+    "F3_transport_drop": 15,
+    "F4_placement_offset": 13,
+    "F5_release_or_timeout": 6
+  },
+  "root_causes": {
+    "control_frequency_or_dynamics": 21,
+    "action_adaptation": 13,
+    "observation_aliasing": 6
+  },
+  "eval_wall_s": 6.32,
+  "eval_control": {
+    "exec_steps": 1,
+    "temporal_ensemble_m": 0.05,
+    "crisp_gripper": true,
+    "replan_hz": 20.0,
+    "action_delay_steps": 2,
+    "action_delay_ms": 100,
+    "delay_compensation": false
+  }
+}
